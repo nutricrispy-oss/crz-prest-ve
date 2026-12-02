@@ -165,9 +165,32 @@ function openForm(t,fs,ok,init){
     if(ok(r)!==false)m.remove()};
 }
 const cget=id=>S.corr.find(c=>c.id===id);
-function nuevoCorr(){openForm('Nuevo corredor',[{k:'n',l:'Nombre',t:'s',v:'Corredor '},{k:'d',l:'Deuda total (Gs.)',t:'n'},{k:'q',l:'Cuota diaria (Gs.)',t:'n'},{k:'cap',l:'Monto del préstamo (Gs.)',t:'n'},{k:'f',l:'Fecha de inicio',t:'d',v:today()}],r=>{
+function nuevoCorr(){openForm('Nuevo corredor',[
+  {t:'note',html:`Interés <b>${Math.round(INTERES*100)}%</b> · ${NCUOTAS} cuotas. El efectivo entregado se descuenta de la Caja (como un renovado).`},
+  {k:'n',l:'Nombre',t:'s',v:'Corredor '},
+  {k:'cap',l:'Monto del préstamo (efectivo entregado, Gs.)',t:'n'},
+  {k:'d',l:'Deuda total (Gs.)',t:'n'},
+  {k:'q',l:'Cuota diaria (Gs.)',t:'n'},
+  {k:'f',l:'Fecha de entrega',t:'d',v:today()}],r=>{
   if(!r.n||!r.d||!r.q){toast('Completá nombre, deuda y cuota');return false}
-  S.corr.push({id:'c'+uid(),nombre:r.n,deuda:r.d,cuota:r.q,cap:r.cap,activo:true,previo:0,desde:r.f});save();render();toast('Corredor agregado')})}
+  const id='c'+uid();
+  S.corr.push({id,nombre:r.n,deuda:r.d,cuota:r.q,cap:r.cap||undefined,activo:true,previo:0,desde:r.f,nuevo:true});
+  if(r.cap)S.renov.push({id:uid(),c:id,m:r.cap,f:r.f,nuevo:true});
+  save();render();toast('Corredor agregado'+(r.cap?' y descontado de la Caja':''))},
+  m=>{
+    const g=k=>m.querySelector('#f_'+k),n=k=>parseInt(String(g(k).value).replace(/\D/g,''))||0,set=(k,v)=>{g(k).value=fmtN(v)};
+    g('cap').addEventListener('input',()=>{const d=nuevaDeuda(n('cap'));set('d',d);set('q',cuotaDe(d))});
+    g('d').addEventListener('input',()=>set('q',cuotaDe(n('d'))));
+  })}
+const esNuevo=c=>!!c.nuevo||!/^c\d+$/.test(c.id);
+function elimCorr(id){
+  const c=cget(id);if(!c||!esNuevo(c))return toast('Solo se pueden eliminar corredores agregados desde la app');
+  const np=S.pagos.filter(x=>x.c===id).length,nn=S.nopago.filter(x=>x.c===id).length,rr=S.renov.filter(x=>x.c===id);
+  const m=modal(`<h3>🗑 Eliminar corredor</h3><div class="nt"><b>${esc(c.nombre)}</b><br><br>Se elimina el corredor y también: ${np} pago(s), ${nn} «no pagó» y ${rr.length} registro(s) de entrega/renovado en Caja (${Gs(rr.reduce((a,x)=>a+x.m,0))}).<br><br>Los demás corredores no se tocan.</div>
+  <div class="g2 mt"><button class="btn" id="ex">Cancelar</button><button class="big" id="eo" style="padding:11px">Eliminar</button></div>`);
+  m.querySelector('#ex').onclick=()=>m.remove();
+  m.querySelector('#eo').onclick=()=>{S.corr=S.corr.filter(x=>x.id!==id);S.pagos=S.pagos.filter(x=>x.c!==id);S.nopago=S.nopago.filter(x=>x.c!==id);S.renov=S.renov.filter(x=>x.c!==id);save();m.remove();render();toast('Corredor eliminado')};
+}
 function editCorr(id){const c=cget(id);openForm('Editar '+c.nombre,[{k:'n',l:'Nombre',t:'s',v:c.nombre},{k:'d',l:'Deuda total (Gs.)',t:'n',v:c.deuda},{k:'q',l:'Cuota diaria (Gs.)',t:'n',v:c.cuota},{k:'cap',l:'Monto del préstamo (Gs.)',t:'n',v:CAP(c)},{k:'tel',l:'WhatsApp del cliente (opcional)',t:'s',v:c.tel||''},{k:'a',l:'Activo (entra en "Generar cobros")',t:'chk',v:c.activo}],r=>{
   if(!r.n||!r.d){toast('Nombre y deuda son obligatorios');return false}
   Object.assign(c,{nombre:r.n,deuda:r.d,cuota:r.q,activo:r.a,tel:r.tel,cap:r.cap});save();render();toast('Corredor actualizado')})}
@@ -331,7 +354,8 @@ function cardCorr(c){
   <div class="g2" style="margin-top:6px"><button class="btn sm cob" onclick="waCorr('${c.id}')">📲 Estado de cuenta</button><button class="btn sm" onclick="renovarCorr('${c.id}')">🔄 Renovar</button></div>
   ${m>=2?`<button class="btn sm rev mt" style="width:100%" onclick="waCorr('${c.id}','mora')">🔔 Recordar atraso por WhatsApp</button>`:''}
   ${q>0&&q<=7&&m<2?`<button class="btn sm cob mt" style="width:100%" onclick="waCorr('${c.id}','venc')">💬 Ofrecer renovación por WhatsApp</button>`:''}
-  ${duOk?`<button class="btn sm rev mt" style="width:100%" onclick="deshacerRenov('${c.id}')">↩️ Deshacer renovación del ${fmt(du.r.f).slice(0,5)}</button>`:''}</div>`;
+  ${duOk?`<button class="btn sm rev mt" style="width:100%" onclick="deshacerRenov('${c.id}')">↩️ Deshacer renovación del ${fmt(du.r.f).slice(0,5)}</button>`:''}
+  ${esNuevo(c)?`<button class="btn sm rev mt" style="width:100%" onclick="elimCorr('${c.id}')">🗑 Eliminar corredor (agregado por error)</button>`:''}</div>`;
 }
 function listaCorr(){const l=filtrados();return l.length?l.map(cardCorr).join(''):'<div class="card sp">No hay corredores con ese filtro.</div>'}
 function vCorr(){
@@ -619,7 +643,7 @@ function waHist(){
 const SEED_R_MAX=SEED.r.reduce((a,x)=>x[2]>a?x[2]:a,'');
 const CAMPOS_R=['deuda','cuota','cap','previo','desde','activo'];
 function infoDeshacer(c){
-  const L=S.renov.filter(x=>x.c===c.id),cp=L.filter(x=>x.prev);
+  const L=S.renov.filter(x=>x.c===c.id&&!x.nuevo),cp=L.filter(x=>x.prev);
   if(cp.length){const r=cp[cp.length-1];return {r,prev:r.prev,exacto:true}}
   const nu=L.filter(x=>x.f>SEED_R_MAX);
   if(nu.length>1)return {multi:true};
