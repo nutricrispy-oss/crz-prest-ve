@@ -11,10 +11,11 @@
 <title>CRz VILLA</title>
 <style>
 :root{--bg:#f1f5f4;--card:#fff;--tx:#0f1f1d;--mu:#64807b;--pr:#4338ca;--pr2:#6366f1;--ok:#16a34a;--okb:#dcfce7;--er:#dc2626;--erb:#fee2e2;--wa:#d97706;--wab:#fef3c7;--bd:#e2eceb;--sh:0 2px 10px rgba(15,60,55,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1514;--card:#13211f;--tx:#e7f2f0;--mu:#8fb0aa;--pr:#a5b4fc;--pr2:#4338ca;--okb:#12351f;--erb:#3b1616;--wab:#3a2c0c;--bd:#1f3330;--sh:none}}
+@media(prefers-color-scheme:dark){:root:not([data-m=light]){--bg:#0b1514;--card:#13211f;--tx:#e7f2f0;--mu:#8fb0aa;--pr:#a5b4fc;--pr2:#4338ca;--okb:#12351f;--erb:#3b1616;--wab:#3a2c0c;--bd:#1f3330;--sh:none}}
+:root[data-m=dark]{--bg:#0b1514;--card:#13211f;--tx:#e7f2f0;--mu:#8fb0aa;--pr:#a5b4fc;--pr2:#4338ca;--okb:#12351f;--erb:#3b1616;--wab:#3a2c0c;--bd:#1f3330;--sh:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{position:relative;background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px}
+header{position:relative;background:linear-gradient(135deg,var(--h1,#4338ca),var(--h2,#6366f1));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px}
 header h1{margin:0;font-size:20px;letter-spacing:.3px}header small{opacity:.85}
 main{padding:0 14px;margin-top:-14px;max-width:640px;margin-inline:auto}
 .card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
@@ -24,7 +25,7 @@ main{padding:0 14px;margin-top:-14px;max-width:640px;margin-inline:auto}
 input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 .dia{text-align:center;color:var(--mu);margin-top:6px;text-transform:capitalize}
 .kpi{display:flex;gap:10px}.kpi div{flex:1}.kpi small{color:var(--mu);display:block}.kpi b{font-size:22px}
-.big{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 16px rgba(67,56,202,.35)}
+.big{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 16px var(--sg,rgba(67,56,202,.35))}
 body.dark-fix .big{color:#0b0b2a}
 @media(prefers-color-scheme:dark){.big{color:#0b0b2a}}
 .big:disabled{opacity:.45;box-shadow:none}
@@ -44,8 +45,9 @@ h3{margin:4px 0 10px;font-size:16px}
 .tabs button span{display:block;font-size:20px}.tabs button.on{color:var(--pr);font-weight:700}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0f1f1d;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90%;text-align:center}
 #toast.on{opacity:1}
-.hid{display:none}.nt{color:var(--mu);font-size:13px;line-height:1.5;margin-bottom:12px}.lb{display:block;color:var(--mu);font-size:13px}.lb input{margin-top:4px;color:var(--tx)}.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.lock{position:fixed;inset:0;background:linear-gradient(135deg,#4338ca,#6366f1);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:12px;padding:20px;text-align:center}.lock input{max-width:230px;text-align:center;font-size:28px;letter-spacing:10px;color:#0f1f1d;background:#fff}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sheet textarea{margin-top:4px}.ok{color:var(--ok)}.kg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kg small{color:var(--mu);display:block}.kg b{font-size:17px}.x{border:0;background:none;color:var(--er);font-size:18px;padding:4px 8px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.sheet label{display:block;margin-bottom:10px;color:var(--mu);font-size:13px}.sheet label input,.sheet label select{margin-top:4px;color:var(--tx)}.sheet .chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}.sheet .chk input{width:auto;margin:0}.sm{padding:5px 9px;font-size:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mt{margin-top:10px}
+.hid{display:none}.nt{color:var(--mu);font-size:13px;line-height:1.5;margin-bottom:12px}.lb{display:block;color:var(--mu);font-size:13px}.lb input{margin-top:4px;color:var(--tx)}.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.lock{position:fixed;inset:0;background:linear-gradient(135deg,var(--h1,#4338ca),var(--h2,#6366f1));z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;gap:12px;padding:20px;text-align:center}.lock input{max-width:230px;text-align:center;font-size:28px;letter-spacing:10px;color:#0f1f1d;background:#fff}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sheet textarea{margin-top:4px}.ok{color:var(--ok)}.kg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kg small{color:var(--mu);display:block}.kg b{font-size:17px}.x{border:0;background:none;color:var(--er);font-size:18px;padding:4px 8px}.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet{background:var(--card);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.sheet label{display:block;margin-bottom:10px;color:var(--mu);font-size:13px}.sheet label input,.sheet label select{margin-top:4px;color:var(--tx)}.sheet .chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}.sheet .chk input{width:auto;margin:0}.sm{padding:5px 9px;font-size:12px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mt{margin-top:10px}
 #bk{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));background:rgba(255,255,255,.22);color:#fff;border:0;border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px}
+.swr{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.sw{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--mu);font:inherit;font-size:11px;width:64px;padding:0}.sw i{display:block;width:46px;height:46px;border-radius:50%;border:3px solid var(--bd)}.sw.on i{border-color:var(--tx);box-shadow:0 0 0 2px var(--card) inset}.sw.on{color:var(--tx);font-weight:700}
 </style>
 </head>
 <body>
@@ -82,11 +84,12 @@ const pagado=c=>c.previo+S.pagos.filter(p=>p.c===c.id&&p.f>=(c.desde||'')).reduc
 const saldo=c=>c.deuda-pagado(c);
 const pagosDe=(c,f)=>S.pagos.filter(p=>p.c===c.id&&p.f===f);
 const npDe=(c,f)=>S.nopago.find(p=>p.c===c.id&&p.f===f);
+const esFer=f=>(S.fer||[]).some(x=>x.f===f),ferN=f=>((S.fer||[]).find(x=>x.f===f)||{}).n||'',esNC=f=>dt(f).getDay()===0||esFer(f);
 const totalDia=f=>S.pagos.filter(p=>p.f===f).reduce((a,p)=>a+p.m,0)+(S.hist[f]||0);
 const activos=()=>S.corr.filter(c=>c.activo&&c.cuota>0&&saldo(c)>0);
 
 function generar(f){
-  if(dt(f).getDay()===0)return toast('Los domingos se carga solo manual');
+  if(esNC(f))return toast(esFer(f)?'Es feriado: se carga solo manual':'Los domingos se carga solo manual');
   let n=0;
   activos().forEach(c=>{if(f>=(c.desde||'')&&!pagosDe(c,f).length&&!npDe(c,f)){S.pagos.push({id:uid(),c:c.id,f,m:Math.min(c.cuota,saldo(c))});n++}});
   save();render();toast(n?`${n} cobros generados`:'Ya estaba todo generado');
@@ -109,17 +112,17 @@ function mask(e){let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4
 function setFecha(v){const m=v.match(/^(\d\d)\/(\d\d)\/(\d{4})$/);if(!m)return toast('Fecha: dd/mm/aaaa');const s=`${m[3]}-${m[2]}-${m[1]}`;if(isNaN(dt(s))||iso(dt(s))!==s)return toast('Fecha inválida');fecha=s;render()}
 
 function vHoy(){
-  const dom=dt(fecha).getDay()===0,esHoy=fecha===today();
+  const dom=esNC(fecha),esHoy=fecha===today();
   const lista=S.corr.filter(c=>dom?(pagosDe(c,fecha).length||npDe(c,fecha)):(c.activo||pagosDe(c,fecha).length));
   const cobr=lista.filter(c=>pagosDe(c,fecha).length).length;
   let h=`<div class="card"><div class="nav"><button onclick="fecha=addD(fecha,-1);render()">‹</button>
   <input id="fi" inputmode="numeric" autocomplete="off" placeholder="dd/mm/aaaa" value="${fmt(fecha)}" oninput="mask(event)" onchange="setFecha(this.value)" onfocus="this.select()">
   <button onclick="fecha=addD(fecha,1);render()">›</button></div>
-  <div class="dia">${DIAS[dt(fecha).getDay()]}${esHoy?' · hoy':''}</div></div>
+  <div class="dia">${DIAS[dt(fecha).getDay()]}${esHoy?' · hoy':''}${esFer(fecha)?' · 🎌 '+(esc(ferN(fecha))||'Feriado'):''}</div></div>
   <div class="card"><div class="kpi"><div><small>Cobrado del día</small><b>${Gs(totalDia(fecha))}</b></div><div><small>Cobrados</small><b>${cobr}/${lista.length}</b></div></div>
-  <div class="mt">${dom?`<div class="sun">☀️ Domingo: solo carga manual, si hubiera cobros.</div>`:`<button class="big" onclick="generar(fecha)">⚡ Generar cobros ${esHoy?'de hoy':'del día'}</button>`}</div><button class="btn mt" style="width:100%" onclick="resumenDia()">📲 Resumen del día por WhatsApp</button></div>
+  <div class="mt">${dom?`<div class="sun">${esFer(fecha)?'🎌 Feriado'+(ferN(fecha)?' · '+esc(ferN(fecha)):'')+':':'☀️ Domingo:'} solo carga manual, si hubiera cobros.</div>`:`<button class="big" onclick="generar(fecha)">⚡ Generar cobros ${esHoy?'de hoy':'del día'}</button>`}</div><button class="btn mt" style="width:100%" onclick="resumenDia()">📲 Resumen del día por WhatsApp</button></div>
   ${alertas()}<div class="card"><h3>Cobros del día</h3>`;
-  if(!lista.length)h+=`<div class="sp">${dom?'Sin cobros cargados este domingo.':'Nada por mostrar.'}</div>`;
+  if(!lista.length)h+=`<div class="sp">${dom?'Sin cobros cargados este '+(esFer(fecha)?'feriado':'domingo')+'.':'Nada por mostrar.'}</div>`;
   lista.forEach(c=>{const ps=pagosDe(c,fecha),np=npDe(c,fecha),m=ps.reduce((a,p)=>a+p.m,0);
     h+=`<div class="row"><div class="n"><b>${c.nombre}</b><small>${ps.length?Gs(m):'Cuota '+Gs(c.cuota)}</small></div>
     ${ps.length?`<span class="chip c-ok">Cobrado</span><button class="btn rev" onclick="revertir('${c.id}','${fecha}')">Revertir</button>`
@@ -133,7 +136,7 @@ function vHoy(){
 }
 function vAj(){
   const lb=lastB(),ask=ls.g(K_ASK)!=='0';
-  return `${instalarCard()}${pinCard()}<div class="card"><h3>☁️ Respaldo en Google Drive</h3>
+  return `${instalarCard()}${cardTema()}${cardFer()}${pinCard()}<div class="card"><h3>☁️ Respaldo en Google Drive</h3>
   <div class="sp">Último respaldo: <b class="${lb===today()?'ok':''}">${lb?fmt(lb)+(lb===today()?' (hoy ✓)':''):'nunca'}</b></div>
   <label class="chk" style="display:flex;gap:8px;align-items:center;margin:10px 0"><input type="checkbox" style="width:auto" ${ask?'checked':''} onchange="toggleAsk(this.checked)"> Preguntar una vez al día al abrir la app</label>
   <div class="g2"><button class="big" style="padding:12px;font-size:15px" onclick="backupDrive()">Respaldar ahora</button><button class="btn" onclick="restoreDrive()">Restaurar de Drive</button></div>
@@ -284,11 +287,11 @@ function toggleAsk(on){ls.s(K_ASK,on?'1':'0')}
 
 /* ===== WhatsApp ===== */
 const CAP=c=>c.cap||(c.cuota?Math.round(c.cuota/28000*2)*500000:0);
-function nextCobro(f,n){let d=f;while(n>0){d=addD(d,1);if(dt(d).getDay()!==0)n--}return d}
+function nextCobro(f,n){let d=f;while(n>0){d=addD(d,1);if(!esNC(d))n--}return d}
 function estado(c){
   const t=today(),pg=S.pagos.filter(p=>p.c===c.id&&p.f>=(c.desde||'')).map(p=>p.f).sort();
   const ini=c.desde||pg[0]||t,s=Math.max(saldo(c),0),q=c.cuota?Math.ceil(s/c.cuota):0;
-  const base=(dt(t).getDay()===0||pagosDe(c,t).length||npDe(c,t))?t:addD(t,-1);
+  const base=(esNC(t)||pagosDe(c,t).length||npDe(c,t))?t:addD(t,-1);
   const dias=Math.max(0,Math.round((dt(t)-dt(ini))/864e5))+1,sobra=CAP(c)-s;
   return {ini,dias,pagadas:new Set(pg).size,s,q,venc:q?nextCobro(base,q):t,sobra,cap:CAP(c)};
 }
@@ -328,7 +331,7 @@ function mora(c){
   const ini=iniCorr(c);let n=0,f=today();
   if(!npDe(c,f))f=addD(f,-1);
   for(let i=0;i<60;i++,f=addD(f,-1)){
-    if(dt(f).getDay()===0)continue;
+    if(esNC(f))continue;
     if(f<ini||pagosDe(c,f).length)break;
     if(diaReg(f))n++;
   }
@@ -371,7 +374,7 @@ function vCorr(){
 function diasFaltan(){
   const a=[...S.pagos.map(p=>p.f),...S.nopago.map(p=>p.f),...Object.keys(S.hist)].filter(f=>f<=today()).sort();
   const out=[];let f=addD(a.pop()||today(),1);
-  while(f<today()&&out.length<14){if(dt(f).getDay()!==0)out.push(f);f=addD(f,1)}
+  while(f<today()&&out.length<14){if(!esNC(f))out.push(f);f=addD(f,1)}
   return out;
 }
 function generarAtrasados(){
@@ -531,7 +534,7 @@ function cronograma(c,desde){
   let f=desde,pend=0,g=0;
   while(g++<500){
     if(f>t&&pend>=q)break;
-    const dom=dt(f).getDay()===0,ps=pagosDe(c,f),np=npDe(c,f);
+    const dom=esNC(f),ps=pagosDe(c,f),np=npDe(c,f);
     if(ps.length)rows.push({f,st:'ok',m:ps.reduce((a,p)=>a+p.m,0)});
     else if(!dom){
       if(np||(f<t&&diaReg(f)))rows.push({f,st:'no',m:c.cuota});
@@ -544,7 +547,7 @@ function cronograma(c,desde){
 }
 function inicioDetalle(c){
   const t=today(),ini=iniCorr(c);let n=0,f=t;
-  while(f>ini&&n<NCUOTAS){f=addD(f,-1);if(dt(f).getDay()!==0)n++}
+  while(f>ini&&n<NCUOTAS){f=addD(f,-1);if(!esNC(f))n++}
   return f>ini?f:ini;
 }
 function resDetalle(c,rows){
@@ -682,6 +685,36 @@ try{history.pushState({s:1},'');addEventListener('popstate',()=>{
   if(exitArm){exitArm=false;history.back();return}
   exitArm=true;toast('Tocá atrás otra vez para salir');setTimeout(()=>{exitArm=false},2000);history.pushState({s:1},'')})}catch(e){}
 const npTxt=r=>r.np?(r.np===1?'No pagó: ':'No pagaron: ')+r.nn.join(', '):'';
+/* ===== Temas y feriados ===== */
+const K_TH='crz_villa_theme',K_MD='crz_villa_mode',TC0=(document.querySelector('meta[name=theme-color]')||{}).content||'#4338ca';
+const TEMAS=[['def','Predeterminado','#4338ca','#6366f1',null,null],['esm','Esmeralda','#047857','#10b981','#34d399','#047857'],['azu','Azul','#1d4ed8','#3b82f6','#60a5fa','#1d4ed8'],['vio','Violeta','#7e22ce','#a855f7','#c084fc','#7e22ce'],['ros','Rosa','#be185d','#ec4899','#f472b6','#be185d'],['roj','Rojo','#b91c1c','#ef4444','#f87171','#b91c1c'],['nar','Naranja','#c2410c','#f97316','#fb923c','#c2410c'],['gra','Grafito','#334155','#64748b','#94a3b8','#334155'],['tea','Verde azulado','#0f766e','#14b8a6','#2dd4bf','#0f766e']];
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+function aplicarTema(){
+  const r=document.documentElement,id=ls.g(K_TH),md=ls.g(K_MD)||'auto',t=TEMAS.find(x=>x[0]===id);
+  if(md==='auto')r.removeAttribute('data-m');else r.setAttribute('data-m',md);
+  ['--pr','--pr2','--h1','--h2','--sg'].forEach(k=>r.style.removeProperty(k));
+  const dark=md==='dark'||(md==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches),mt=document.querySelector('meta[name=theme-color]');
+  if(t&&t[4]){r.style.setProperty('--pr',dark?t[4]:t[2]);r.style.setProperty('--pr2',dark?t[5]:t[3]);r.style.setProperty('--h1',t[2]);r.style.setProperty('--h2',t[3]);r.style.setProperty('--sg',hexA(t[2],.35));if(mt)mt.content=t[2]}
+  else if(mt)mt.content=TC0}
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',aplicarTema)}catch(e){}
+aplicarTema();
+function setTema(id){ls.s(K_TH,id);aplicarTema();render()}
+function setModo(m){ls.s(K_MD,m);aplicarTema();render()}
+function cardTema(){
+  const id=ls.g(K_TH)||'def',md=ls.g(K_MD)||'auto',mb=(k,t)=>`<button class="btn sm" style="${md===k?'background:var(--pr);color:#fff;border-color:var(--pr)':''}" onclick="setModo('${k}')">${t}</button>`;
+  return `<div class="card"><h3>🎨 Apariencia</h3><div class="nt" style="margin-bottom:6px">Elegí la paleta de colores y el modo. Se guarda solo en este teléfono.</div>
+  <div class="swr">${TEMAS.map(t=>`<button class="sw ${t[0]===id?'on':''}" onclick="setTema('${t[0]}')"><i style="background:linear-gradient(135deg,${t[2]},${t[3]})"></i>${t[1]}</button>`).join('')}</div>
+  <div class="chips mt">${mb('auto','Automático')}${mb('light','Claro')}${mb('dark','Oscuro')}</div></div>`}
+function cardFer(){
+  const L=[...(S.fer||[])].sort((a,b)=>a.f.localeCompare(b.f));
+  return `<div class="card"><div class="row" style="border:0;padding:0 0 6px"><h3 style="flex:1;margin:0">🎌 Feriados</h3><button class="btn sm cob" onclick="addFer()">＋ Agregar</button></div>
+  <div class="nt">En los feriados no se generan cobros (se tratan como los domingos: solo carga manual) y las fechas de vencimiento se recalculan solas. Los cobros ya cargados no se tocan.</div>
+  ${L.map(x=>`<div class="row"><div class="n"><b>${fmt(x.f)}</b><small>${DIAS[dt(x.f).getDay()]}${x.n?' · '+esc(x.n):''}</small></div><button class="x" onclick="delFer('${x.f}')">✕</button></div>`).join('')||'<div class="sp">Sin feriados cargados.</div>'}</div>`}
+function addFer(){openForm('Agregar feriado',[{k:'f',l:'Fecha',t:'d',v:today()},{k:'n',l:'Nombre (opcional)',t:'s'}],r=>{
+  if(esFer(r.f)){toast('Esa fecha ya está cargada');return false}
+  (S.fer=S.fer||[]).push({f:r.f,n:r.n||''});save();render();
+  const k=S.pagos.filter(p=>p.f===r.f).length;toast('Feriado agregado · vencimientos recalculados'+(k?` · ese día ya tenía ${k} cobro(s): se mantienen`:''))})}
+function delFer(f){if(!confirm('¿Quitar este feriado? Esa fecha vuelve a ser cobrable.'))return;S.fer=(S.fer||[]).filter(x=>x.f!==f);save();render();toast('Feriado quitado')}
 const TABS=[['hoy','📅','Hoy'],['corr','👥','Corredores'],['caja','💰','Caja'],['hist','🕘','Historial'],['aj','⚙️','Ajustes']];
 function render(){
   $('#sub').textContent=DIAS[new Date().getDay()]+' '+fmt(today());$('#bk').classList.toggle('hid',!NAVST.length);
